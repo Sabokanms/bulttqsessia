@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бұлттық технологиялар — Сессияға дайындық</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --surface-3: #273549;
+    --border: #2a374a;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --rose: #f43f5e;
+    --rose-soft: rgba(244, 63, 94, 0.14);
+    --indigo: #818cf8;
+    --indigo-soft: rgba(129, 140, 248, 0.14);
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button, input, textarea, select {
+    font-family: inherit;
+    color: inherit;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 17, 32, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+  }
+  .brand h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .progress-bar {
+    width: 110px;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #38bdf8);
+    transition: width 0.3s ease;
+  }
+  /* Tabs */
+  nav.tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    padding: 8px 0 12px;
+  }
+  .tab-btn {
+    border: 1px solid transparent;
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .tab-btn.active {
+    background: var(--accent-dark);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  }
+  main {
+    padding: 20px 0 48px;
+  }
+  .tab-view { display: none; }
+  .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Panels & Controls */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .controls-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .input, .select, textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input:focus, .select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    width: 100%;
+    min-height: 92px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--surface-3); }
+  .btn-primary {
+    background: var(--accent-dark);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #0369a1; }
+  .btn-green {
+    background: var(--green-soft);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #34d399;
+  }
+  .btn-green:hover { background: rgba(16, 185, 129, 0.25); }
+  .btn-amber {
+    background: var(--amber-soft);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fbbf24;
+  }
+  .btn-amber:hover { background: rgba(245, 158, 11, 0.25); }
+  .btn-rose {
+    background: var(--rose-soft);
+    border-color: rgba(244, 63, 94, 0.45);
+    color: #fb7185;
+  }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  /* Chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { color: var(--text); }
+  .chip.active {
+    background: var(--accent-dark);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-num { background: var(--surface-2); color: var(--text); font-family: monospace; }
+  .badge-cat { background: var(--accent-soft); color: var(--accent); }
+  .badge-mastered { background: var(--green-soft); color: #34d399; }
+  .badge-review { background: var(--amber-soft); color: #fbbf24; }
+  .badge-miss { background: var(--amber-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .badge-hit { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+  /* Flashcard 3D */
+  .fc-stage {
+    perspective: 1200px;
+    margin: 16px 0;
+  }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: linear-gradient(160deg, #162033, #0f172a);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, #0f2537, #0f172a);
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+  .fc-question {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 14px 0;
+  }
+  .fc-answer {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    overflow-y: auto;
+    max-height: 165px;
+    padding-right: 4px;
+  }
+  .fc-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fc-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .check-box {
+    margin-top: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .score-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .score-fill { height: 100%; border-radius: 99px; transition: width 0.3s; }
+  .kw-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  /* Skim list */
+  .skim-list {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .skim-row {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .skim-row:last-child { border-bottom: none; }
+  .skim-row:hover { background: rgba(30, 41, 59, 0.55); }
+  .skim-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .skim-q { font-size: 14px; font-weight: 600; color: var(--text); }
+  .skim-a {
+    margin-top: 8px;
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+  .hidden { display: none !important; }
+  /* Glossary grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .term-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .term-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .term-title { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .term-def { font-size: 13px; color: #cbd5e1; margin-top: 8px; line-height: 1.5; }
+  .term-def.blurred {
+    filter: blur(6px);
+    user-select: none;
+  }
+  /* Quiz */
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-3); }
+  .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); color: #6ee7b7; }
+  .quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: #fda4af; }
+  .quiz-opt:disabled { cursor: default; }
+  /* Exam */
+  .timer-pill {
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .timer-pill.warn { color: #fb7185; border-color: var(--rose); }
+  /* All questions accordion */
+  .q-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .q-summary {
+    padding: 13px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .q-summary:hover { background: rgba(30, 41, 59, 0.45); }
+  .q-body {
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .ref-box {
+    margin-top: 12px;
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .mt-1 { margin-top: 6px; }
+  .mt-2 { margin-top: 12px; }
+  .mt-3 { margin-top: 18px; }
+  .text-muted { color: var(--text-muted); font-size: 12px; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav.tabs { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    nav.tabs { grid-template-columns: repeat(2, 1fr); }
+    .fc-card { min-height: 280px; }
+    .fc-question { font-size: 17px; }
+    .progress-bar { width: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">☁️</div>
+        <div>
+          <h1>Бұлттық технологиялар — Сессияға дайындық</h1>
+          <p>73 емтихан сұрағы • 24 термин • 20 тест • Емтихан билеті • Көз жүгірту</p>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <span id="global-progress-text">Меңгерілді: 0 / 73</span>
+        <div class="progress-bar"><div class="progress-fill" id="global-progress-fill"></div></div>
+      </div>
+    </div>
+
+    <nav class="tabs" id="main-tabs">
+      <button class="tab-btn active" data-tab="flashcards">🗂 Карточкалар (73)</button>
+      <button class="tab-btn" data-tab="skim">👀 Көз жүгірту (73)</button>
+      <button class="tab-btn" data-tab="glossary">📖 Терминдер (24)</button>
+      <button class="tab-btn" data-tab="quiz">⚡ Жылдам тест (20)</button>
+      <button class="tab-btn" data-tab="exam">🎓 Емтихан билеті</button>
+      <button class="tab-btn" data-tab="all">📋 Барлық сұрақтар (73)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: FLASHCARDS -->
+  <section id="view-flashcards" class="tab-view active">
+    <div class="panel">
+      <div class="controls-row">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="fc-category" class="select">
+            <option value="all">Барлық тақырыптар</option>
+            <option value="architecture">Архитектура</option>
+            <option value="automation">Негіздер және автоматтандыру</option>
+            <option value="containers">Контейнерлер (Docker / K8s)</option>
+            <option value="storage">Бұлтты қойма</option>
+            <option value="providers">Платформалар (AWS / Azure / GCP)</option>
+            <option value="security">Қауіпсіздік және ЖИ</option>
+          </select>
+          <select id="fc-status-filter" class="select">
+            <option value="all">Барлық күй</option>
+            <option value="unmarked">Белгіленбеген</option>
+            <option value="review">Қайталау керек</option>
+            <option value="mastered">Меңгердім</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="fc-counter" class="badge badge-num">1 / 73</span>
+          <button class="btn btn-sm" id="fc-shuffle-btn">🔀 Араластыру</button>
+        </div>
+      </div>
+
+      <div class="fc-stage">
+        <div class="fc-card" id="fc-card">
+          <div class="fc-face fc-front">
+            <div class="fc-meta">
+              <span id="fc-front-num" class="badge badge-num">#1</span>
+              <span id="fc-front-cat" class="badge badge-cat">Архитектура</span>
+              <span id="fc-front-status"></span>
+            </div>
+            <div id="fc-front-q" class="fc-question">Сұрақ жүктелуде...</div>
+            <div class="fc-hint">Жауапты көру үшін карточканы басыңыз (немесе Space)</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-meta">
+              <span class="badge badge-cat">Үлгі жауап</span>
+              <span id="fc-back-num" class="badge badge-num">#1</span>
+            </div>
+            <div id="fc-back-a" class="fc-answer"></div>
+            <div class="fc-hint">Сұраққа оралу үшін карточканы басыңыз</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="fc-prev-btn">⬅ Алдыңғы</button>
+          <button class="btn" id="fc-flip-btn">🔄 Аудару</button>
+          <button class="btn" id="fc-next-btn">Келесі ➡</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-amber" id="fc-review-btn">🔁 Қайталау керек</button>
+          <button class="btn btn-green" id="fc-master-btn">✅ Меңгердім</button>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <label class="text-muted" for="fc-user-answer">Өз жауабыңызды жазып тексеріңіз (автосақтау қосулы):</label>
+        <textarea id="fc-user-answer" class="mt-1" placeholder="Жауабыңызды қазақша немесе IT-терминдермен жазыңыз..."></textarea>
+        <div class="controls-row mt-1">
+          <span id="fc-autosave-hint" class="text-muted">Черновик сақталмаған</span>
+          <button class="btn btn-primary btn-sm" id="fc-check-btn">🔎 Жауапты тексеру</button>
+        </div>
+        <div id="fc-check-result" class="check-box hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: QUICK SKIM -->
+  <section id="view-skim" class="tab-view">
+    <div class="panel">
+      <div class="controls-row">
+        <input id="skim-search" class="input" style="flex:1; min-width:220px;" type="text" placeholder="Нөмір немесе кілт сөз (мысалы: 12, Docker, S3, IAM...)">
+        <button id="skim-toggle-all" class="btn btn-primary">🙈 Жауаптарды жасыру</button>
+      </div>
+      <div class="chips" id="skim-chips">
+        <button class="chip active" data-scat="all">Барлығы</button>
+        <button class="chip" data-scat="architecture">Архитектура</button>
+        <button class="chip" data-scat="automation">Негіздер</button>
+        <button class="chip" data-scat="containers">Контейнерлер</button>
+        <button class="chip" data-scat="storage">Қойма</button>
+        <button class="chip" data-scat="providers">Платформалар</button>
+        <button class="chip" data-scat="security">Қауіпсіздік</button>
+      </div>
+      <div class="controls-row mt-2">
+        <span id="skim-count" class="text-muted">Көрсетілгені: 73 сұрақ</span>
+        <span class="text-muted">Кез келген жолды басып, жауабын ашып/жабуға болады</span>
+      </div>
+    </div>
+    <div id="skim-list" class="skim-list"></div>
+  </section>
+
+  <!-- TAB 3: GLOSSARY -->
+  <section id="view-glossary" class="tab-view">
+    <div class="panel">
+      <div class="controls-row">
+        <input id="term-search" class="input" style="flex:1; min-width:220px;" type="text" placeholder="Терминді іздеу (IaaS, Docker, VPC, Zero Trust...)">
+        <button id="term-hide-btn" class="btn btn-primary">🙈 Анықтаманы жасыру</button>
+      </div>
+      <div class="chips" id="term-chips">
+        <button class="chip active" data-tcat="all">Барлығы (24)</button>
+        <button class="chip" data-tcat="models">Модельдер</button>
+        <button class="chip" data-tcat="containers">Контейнерлер</button>
+        <button class="chip" data-tcat="storage">Қойма</button>
+        <button class="chip" data-tcat="security">Қауіпсіздік</button>
+        <button class="chip" data-tcat="infra">Инфрақұрылым</button>
+      </div>
+    </div>
+    <div id="term-grid" class="grid-2"></div>
+  </section>
+
+  <!-- TAB 4: QUICK QUIZ -->
+  <section id="view-quiz" class="tab-view">
+    <div class="panel">
+      <div class="controls-row">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="text-muted">Сұрақ саны:</span>
+          <button class="btn btn-sm quiz-len-btn active" data-len="10">10</button>
+          <button class="btn btn-sm quiz-len-btn" data-len="15">15</button>
+          <button class="btn btn-sm quiz-len-btn" data-len="20">20</button>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span id="quiz-streak" class="badge badge-cat">🔥 Серия: 0</span>
+          <span id="quiz-counter" class="badge badge-num">1 / 10</span>
+        </div>
+      </div>
+
+      <div id="quiz-body" class="mt-3">
+        <div id="quiz-question" style="font-size:18px; font-weight:700; margin-bottom:10px;"></div>
+        <div id="quiz-options"></div>
+        <div id="quiz-explanation" class="check-box hidden"></div>
+        <div class="controls-row mt-2">
+          <button class="btn" id="quiz-restart-btn">🔄 Қайта бастау</button>
+          <button class="btn btn-primary hidden" id="quiz-next-btn">Келесі сұрақ ➡</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="hidden mt-3">
+        <h2 style="font-size:22px; margin-bottom:8px;">Тест нәтижесі</h2>
+        <p id="quiz-score-text" style="font-size:16px; color:#cbd5e1; margin-bottom:14px;"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="quiz-new-btn">🔄 Жаңа тест</button>
+          <button class="btn btn-amber hidden" id="quiz-retry-wrong-btn">🛠 Қателермен жұмыс</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: EXAM TICKET -->
+  <section id="view-exam" class="tab-view">
+    <div class="panel">
+      <div class="controls-row">
+        <div>
+          <h2 id="exam-title" style="font-size:18px;">Емтихан билеті №1</h2>
+          <p class="text-muted">Әр түрлі тақырыптардан 3 кездейсоқ сұрақ • 15 минут</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span id="exam-timer" class="timer-pill">15:00</span>
+          <button class="btn" id="exam-new-btn">🎲 Жаңа билет</button>
+        </div>
+      </div>
+      <div id="exam-questions" class="mt-3"></div>
+      <div class="controls-row mt-3">
+        <span id="exam-status-hint" class="text-muted">Барлық 3 сұраққа жауап жазып, билетті тапсырыңыз</span>
+        <button class="btn btn-primary" id="exam-submit-btn">✅ Билетті тапсыру</button>
+      </div>
+      <div id="exam-result" class="check-box hidden mt-3"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ALL QUESTIONS -->
+  <section id="view-all" class="tab-view">
+    <div class="panel">
+      <div class="controls-row">
+        <input id="all-search" class="input" style="flex:1; min-width:220px;" type="text" placeholder="Іздеу: нөмір, сұрақ немесе жауап...">
+        <select id="all-filter" class="select">
+          <option value="all">Барлығы (73)</option>
+          <option value="answered">Жауап жазылғандар</option>
+          <option value="mastered">Меңгердім</option>
+          <option value="review">Қайталау керек</option>
+        </select>
+        <button class="btn btn-green" id="export-txt-btn">⬇ Конспектіні жүктеу (.txt)</button>
+      </div>
+    </div>
+    <div id="all-list"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  const CATEGORY_LABELS = {
+    architecture: "Архитектура",
+    automation: "Негіздер",
+    containers: "Контейнерлер",
+    storage: "Қойма",
+    providers: "Платформалар",
+    security: "Қауіпсіздік"
+  };
+
+  // All 73 distinct Kazakh exam questions with concise reference answers and keywords
+  const QUESTIONS = [
+    { id: 1, cat: "providers", q: "Берілген тапсырмаға сәйкес қолайлы бұлтты платформаны таңдау арқылы мәселені шешіңіз.", a: "Тапсырманың талаптарына (бюджет, стек, қауіпсіздік, жүктеме) қарай таңдалады: Windows/корпоративтік жүйелерге — Microsoft Azure, кең инфрақұрылым мен жоғары жүктемеге — AWS, Big Data/ML/Kubernetes үшін — Google Cloud Platform (GCP), шағын жобаларға — DigitalOcean.", kw: ["Azure", "AWS", "GCP", "талап", "бюджет", "қауіпсіздік", "жүктеме"] },
+    { id: 2, cat: "architecture", q: "Бұлтты архитектураның негізгі компоненттерін пайдаланып, қарапайым бұлтты жүйенің құрылымын көрсетіңіз.", a: "1) Клиенттік бөлік (Frontend — браузер, мобильді қосымша). 2) Желі және API Gateway. 3) Серверлік бөлік (Backend — VM немесе контейнерлер). 4) Деректер қоймасы (Storage/Database). 5) Қауіпсіздік және мониторинг (IAM, Monitoring).", kw: ["Frontend", "Backend", "API", "Storage", "IAM", "желі", "сервер"] },
+    { id: 3, cat: "architecture", q: "Клиент пен сервер арасындағы деректер алмасу үдерісін көрсетіңіз.", a: "Клиент DNS арқылы сервердің IP-мекенжайын анықтайды -> HTTPS (TLS) арқылы қауіпсіз байланыс орнатады -> HTTP сұраныс (GET/POST/PUT/DELETE) жібереді -> сервер сұранысты өңдеп, ДҚ-ға жүгінеді -> JSON/XML жауап пен статус-код (200 OK) қайтарады.", kw: ["DNS", "IP", "HTTPS", "HTTP", "JSON", "сервер", "клиент"] },
+    { id: 4, cat: "automation", q: "Бұлтты платформаға көшу кезінде туындайтын деректерді тасымалдау мәселесін шешіңіз.", a: "Шифрланған арналарды (VPN, AWS Direct Connect) қолдану, өте үлкен көлемді деректер үшін физикалық құрылғыларды (AWS Snowball) пайдалану және downtime-ды азайту үшін кезең-кезеңімен репликациялау.", kw: ["VPN", "шифрлау", "Snowball", "репликация", "downtime", "тасымалдау"] },
+    { id: 5, cat: "containers", q: "Docker көмегімен қарапайым қосымшаны контейнерге орналастыру тәсілін қолданыңыз.", a: "1) Жоба түбірінде Dockerfile құру (FROM, COPY, RUN, CMD). 2) Образ жинау: docker build -t my-app . 3) Контейнерді іске қосу: docker run -d -p 8080:80 my-app.", kw: ["Dockerfile", "build", "run", "образ", "контейнер", "Docker"] },
+    { id: 6, cat: "storage", q: "Бұлтты технологияларды пайдаланып, файлдарды интернет арқылы сақтау мәселесін шешіңіз.", a: "Объектілік қоймаларды (AWS S3, Google Cloud Storage) немесе дайын бұлтты дискілерді (Google Drive, OneDrive) пайдалану. Файлдар API/веб арқылы жүктеліп, бірнеше дата-орталықта резервтеледі және сілтеме арқылы қолжетімді болады.", kw: ["S3", "Google Drive", "OneDrive", "API", "резерв", "сілтеме"] },
+    { id: 7, cat: "automation", q: "Бұлтты платформаларға көшу (миграция) үдерісі туралы жазыңыз.", a: "Миграция — IT-инфрақұрылым мен деректерді локальді серверлерден (On-Premises) бұлтқа көшіру. Ол 6R стратегиясы бойынша жүреді: Rehost, Replatform, Refactor, Repurchase, Retire, Retain.", kw: ["миграция", "On-Premises", "6R", "Rehost", "Replatform", "Refactor"] },
+    { id: 8, cat: "containers", q: "Kubernetes платформасының мақсаты мен мүмкіндіктерін анықтаңыз.", a: "Мақсаты: контейнерленген қосымшаларды орналастыруды, масштабтауды және басқаруды автоматтандыру. Мүмкіндіктері: Load Balancing, Self-healing (өзін-өзі қалпына келтіру), Auto-scaling, Rolling updates және Rollback.", kw: ["оркестрация", "Load Balancing", "Self-healing", "Auto-scaling", "Rollback", "контейнер"] },
+    { id: 9, cat: "automation", q: "Бұлттағы автоматтандыру ұғымы туралы жазыңыз.", a: "Бұлтты ресурстарды (серверлер, желілер, қоймалар) арнайы скрипттер мен IaC құралдары (Terraform, Ansible) арқылы адамның тікелей қатысуынсыз құру, баптау және масштабтау үдерісі.", kw: ["автоматтандыру", "IaC", "Terraform", "Ansible", "скрипт", "ресурс"] },
+    { id: 10, cat: "containers", q: "Бұлтты оркестрациялау үдерісін түсіндіріңіз.", a: "Оркестрациялау — көптеген автоматтандырылған тапсырмаларды, контейнерлерді және сервистерді біртұтас жүйе ретінде үйлестіру және басқару (мысалы, Kubernetes).", kw: ["оркестрация", "үйлестіру", "контейнер", "сервис", "Kubernetes"] },
+    { id: 11, cat: "storage", q: "Бұлтта деректерді сақтау тәсілдерін анықтаңыз.", a: "Үш негізгі тәсіл: 1) Блоктық сақтау (Block Storage — AWS EBS). 2) Файлдық сақтау (File Storage — AWS EFS). 3) Объектілік сақтау (Object Storage — AWS S3).", kw: ["блоктық", "файлдық", "объектілік", "EBS", "EFS", "S3"] },
+    { id: 12, cat: "storage", q: "Бұлтты қоймалардың негізгі түрлері туралы жазыңыз.", a: "Орналасу моделі бойынша: 1) Жалпыға қолжетімді (Public Cloud). 2) Жеке (Private Cloud). 3) Гибридті (Hybrid Cloud).", kw: ["Public", "Private", "Hybrid", "жалпы", "жеке", "гибридті"] },
+    { id: 13, cat: "automation", q: "Бұлтты технологиялардың бизнес саласында қолданылуын түсіндіріңіз.", a: "Сервер сатып алу шығындарын азайту, CRM/ERP жүйелерін жүргізу, деректерді талдау, қашықтан жұмыс істеуді ұйымдастыру және веб/мобильді қосымшаларды жылдам іске қосу үшін қолданылады.", kw: ["бизнес", "CRM", "ERP", "шығын", "қашықтан", "талдау"] },
+    { id: 14, cat: "automation", q: "Күнделікті өмірде қолданылатын бұлтты сервистерді анықтаңыз.", a: "Файл сақтау (Google Drive, iCloud, Dropbox), коммуникация (Gmail, Telegram, Zoom), кеңсе (Google Docs, Microsoft 365), мультимедиа (YouTube, Netflix, Spotify).", kw: ["Google Drive", "iCloud", "Gmail", "Zoom", "Netflix", "Spotify"] },
+    { id: 15, cat: "automation", q: "Бұлтты қызметтерді пайдалану кезіндегі шығындарды оңтайландыру жолдары туралы жазыңыз.", a: "Бос тұрған ВМ-дерді өшіру, Rightsizing (жүктемеге сай ресурс таңдау), Reserved Instances сатып алу, Auto-scaling баптау және ескі деректерді архивтік қоймаға көшіру.", kw: ["Rightsizing", "Reserved", "Auto-scaling", "архив", "шығын", "оңтайландыру"] },
+    { id: 16, cat: "automation", q: "Бұлтты ортадағы автоматтандыру ұғымын өз сөзіңізбен түсіндіріңіз және оның артықшылықтарын сипаттаңыз.", a: "Қолмен жасалатын қайталанатын IT-тапсырмаларды сценарийлерге тапсыру. Артықшылықтары: уақыт үнемдейді, адам қателігін жояды, жылдамдық пен тұрақтылықты арттырады.", kw: ["уақыт", "қателік", "тұрақтылық", "жылдамдық", "сценарий"] },
+    { id: 17, cat: "containers", q: "Автоматтандыру мен оркестрацияны салыстырыңыз, олардың ұқсастықтары мен айырмашылықтарын көрсетіңіз.", a: "Ұқсастығы: екеуі де қол еңбегін азайтады. Айырмашылығы: Автоматтандыру — бір жеке тапсырманы орындау; Оркестрация — көптеген тапсырмаларды біріктіріп, бүкіл жүйені үйлестіру.", kw: ["жеке", "тапсырма", "үйлестіру", "айырмашылық", "ұқсастық"] },
+    { id: 18, cat: "storage", q: "Бұлттық деректерді сақтау тәсілдерін топтастырыңыз және әрқайсысына мысал келтіріңіз.", a: "Блоктық (ДҚ үшін — AWS EBS, Persistent Disk), Файлдық (ортақ қалталар — AWS EFS, Azure Files), Объектілік (медиа, бекап — Amazon S3, MinIO).", kw: ["EBS", "EFS", "S3", "MinIO", "Azure Files", "блоктық"] },
+    { id: 19, cat: "storage", q: "Файлдық, блоктық және объектілік сақтау түрлерін салыстырыңыз, олардың ерекшеліктерін өз сөзіңізбен түсіндіріңіз.", a: "Блоктық — блоктарға бөлінеді, өте жылдам, ОЖ мен ДҚ-ға ыңғайлы. Файлдық — қалталар иерархиясы, ортақ қолжетімділік. Объектілік — жалпақ кеңістік, ID мен метадеректер, шексіз масштабталады.", kw: ["блок", "иерархия", "метадерек", "жылдам", "масштаб"] },
+    { id: 20, cat: "automation", q: "Бұлтты технологиялардың бизнес пен күнделікті өмірдегі қолданылуын өз сөзіңізбен түсіндіріңіз және нақты мысалдар келтіріңіз.", a: "Кез келген жерден ақпаратты өңдеуге мүмкіндік береді. Күнделікті: iCloud/Google Photos-та фото сақтау. Бизнесте: Kaspi.kz, Netflix сияқты жүйелердің миллиондаған клиентке қызмет көрсетуі.", kw: ["iCloud", "Google Photos", "Kaspi", "Netflix", "мысал"] },
+    { id: 21, cat: "automation", q: "Жеке пайдаланушылар мен кәсіпорындар қолданатын бұлтты шешімдерді салыстырыңыз, олардың ұқсастықтары мен айырмашылықтарын көрсетіңіз.", a: "Ұқсастығы: интернет арқылы қолжетімді. Айырмашылығы: жеке адамдар дайын SaaS (Google Drive) қолданады; кәсіпорындар IaaS/PaaS, SLA, жоғары қауіпсіздік және аудит құралдарын пайдаланады.", kw: ["SaaS", "IaaS", "PaaS", "SLA", "аудит", "кәсіпорын"] },
+    { id: 22, cat: "automation", q: "Бұлтты қызметтерді пайдалану кезінде шығындардың қалыптасуын өз сөзіңізбен түсіндіріңіз және шығын түрлерін топтастырыңыз.", a: "Pay-as-you-go моделі жұмыс істейді. Шығын түрлері: 1) Есептеу (CPU/RAM сағаты), 2) Сақтау (GB көлемі), 3) Желілік трафик (Egress), 4) Қосымша сервистер (ДҚ, API).", kw: ["Pay-as-you-go", "CPU", "RAM", "Storage", "Egress", "трафик"] },
+    { id: 23, cat: "architecture", q: "Виртуализация ұғымын өз сөзіңізбен түсіндіріңіз және оның бұлтты технологиялардағы маңызын сипаттаңыз.", a: "Бір физикалық сервер ресурстарын гипервизор арқылы бірнеше тәуелсіз виртуалды машиналарға бөлу. Бұл бұлтты технологиялардың негізі, ресурстарды тиімді бөліп беруге мүмкіндік береді.", kw: ["гипервизор", "физикалық", "виртуалды", "сервер", "бөлу"] },
+    { id: 24, cat: "architecture", q: "Физикалық сервер мен виртуалды машинаның ұқсастықтары мен айырмашылықтарын көрсетіңіз және қолданылуына мысал келтіріңіз.", a: "Ұқсастығы: екеуінде де ОЖ, IP, CPU, RAM бар. Айырмашылығы: физикалық сервер — нақты темір, қымбат; VM — бағдарламалық эмуляция, тез құрылады. Мысал: банк орталығы vs веб-хостинг.", kw: ["ОЖ", "IP", "эмуляция", "физикалық", "VM", "хостинг"] },
+    { id: 25, cat: "containers", q: "Kubernetes ортасында бірнеше контейнерді басқару ретін көрсетіңіз.", a: "1) Pod анықталады. 2) Реплика санын бақылайтын Deployment (YAML) жазылады. 3) Желілік қолжетімділік үшін Service бапталады. 4) kubectl apply -f config.yaml арқылы кластерге жіберіледі.", kw: ["Pod", "Deployment", "YAML", "Service", "kubectl"] },
+    { id: 26, cat: "automation", q: "Бұлтты ортадағы қайталанатын тапсырмаларды автоматтандыру үшін қажетті әрекеттерді реттеңіз.", a: "1) Қайталанатын процесті анықтау. 2) Құрал таңдау (Terraform, Ansible, Lambda, Cron). 3) Скрипт/код жазу. 4) Триггер баптау. 5) Тестілеу және мониторинг қосу.", kw: ["Terraform", "Ansible", "Lambda", "Cron", "триггер", "мониторинг"] },
+    { id: 27, cat: "containers", q: "Kubernetes көмегімен контейнерлерді орналастыру және басқару тәсілдерін қолданыңыз.", a: "1) Декларативті тәсіл: YAML манифестін жазып, kubectl apply -f app.yaml орындау. 2) Императивті тәсіл: kubectl run nginx --image=nginx немесе kubectl scale арқылы тікелей команда беру.", kw: ["декларативті", "императивті", "YAML", "kubectl apply", "scale"] },
+    { id: 28, cat: "storage", q: "Бұлттық қоймада файлдарды сақтау, жүктеу және бөлісу әрекеттерін орындау ретін көрсетіңіз.", a: "1) Қалта/Bucket ашу. 2) Upload арқылы файл жүктеу. 3) Мәзірден Share таңдау. 4) Құқықты (көру/өңдеу) баптау. 5) Сілтемені көшіріп жіберу.", kw: ["Bucket", "Upload", "Share", "құқық", "сілтеме"] },
+    { id: 29, cat: "storage", q: "Бұлттық қоймадағы деректерді сақтау түрлерін қолданыңыз және қажетті сақтау тәсілін таңдаңыз.", a: "ДҚ үшін — Блоктық сақтау (Block Storage); ортақ құжаттар үшін — Файлдық (File Storage); медиа мен бекаптар үшін — Объектілік (Object Storage).", kw: ["блоктық", "файлдық", "объектілік", "ДҚ", "бекап"] },
+    { id: 30, cat: "automation", q: "Кәсіпорын жұмысын жеңілдету үшін бұлтты шешімдерді қолданыңыз және олардың тиімділігін көрсетіңіз.", a: "Google Workspace/Microsoft 365, CRM (Salesforce/Bitrix24), бұлтты 1С. Тиімділігі: инфрақұрылым шығыны 30–40%-ға азаяды, қашықтан бірлесіп жұмыс істеу жеңілдейді.", kw: ["Microsoft 365", "CRM", "1С", "шығын", "тиімділік"] },
+    { id: 31, cat: "automation", q: "Күнделікті өмірде бұлтты сервистерді пайдалану арқылы ақпарат алмасу мәселесін шешіңіз.", a: "Үлкен файлдарды Google Drive немесе Яндекс Диск-ке жүктеп, сілтеме (URL) жіберу; бірлескен мәтін жазу үшін Google Docs сілтемесін қолдану.", kw: ["Google Drive", "Google Docs", "URL", "сілтеме", "алмасу"] },
+    { id: 32, cat: "automation", q: "Бұлтты қызметтерге жұмсалатын шығындарды азайту жолдарын көрсетіңіз.", a: "Auto-scaling қосу, жұмыс уақытынан тыс кезде тестілік серверлерді өшіру, Spot/Preemptible инстанстарды пайдалану, артық бекаптарды тазалау.", kw: ["Auto-scaling", "Spot", "Preemptible", "бекап", "азайту"] },
+    { id: 33, cat: "providers", q: "Microsoft Azure және Google Cloud бұлтты платформалар туралы жазыңыз.", a: "Microsoft Azure — Windows Server, Active Directory және гибридті бұлт шешімдерімен тамаша үйлеседі. Google Cloud (GCP) — Big Data (BigQuery), ЖИ (Vertex AI) және Kubernetes (GKE) бағыттарында мықты.", kw: ["Azure", "Active Directory", "GCP", "BigQuery", "Vertex AI", "GKE"] },
+    { id: 34, cat: "providers", q: "AWS, Microsoft Azure және Google Cloud платформаларында тіркелу тәртібін түсіндіріңіз.", a: "1) Ресми сайтта аккаунт құру (Email, құпиясөз). 2) Байланыс ақпаратын толтыру. 3) Банк картасын растау (~1$ уақытша бұғатталады). 4) Телефонды SMS-пен растау және Free Tier қосу.", kw: ["Email", "карта", "SMS", "Free Tier", "тіркелу"] },
+    { id: 35, cat: "providers", q: "AWS, Microsoft Azure және Google Cloud платформаларындағы IaaS, PaaS және SaaS қызмет көрсету модельдерін түсіндіріңіз.", a: "IaaS: AWS EC2, Azure VM, Google Compute Engine. PaaS: Elastic Beanstalk, Azure App Service, Google App Engine. SaaS: AWS WorkDocs, Microsoft 365, Google Workspace.", kw: ["IaaS", "PaaS", "SaaS", "EC2", "App Engine", "Microsoft 365"] },
+    { id: 36, cat: "providers", q: "Бұлтты қызметтерді ұсыну модельдерінің негізгі ерекшеліктерін анықтаңыз.", a: "IaaS — ең жоғары бақылау мен икемділік. PaaS — бағдарламашы тек кодқа көңіл бөледі. SaaS — орнатуды қажет етпейтін, браузердегі дайын өнім.", kw: ["IaaS", "PaaS", "SaaS", "бақылау", "код", "дайын"] },
+    { id: 37, cat: "architecture", q: "Бұлтты архитектура ұғымы туралы жазыңыз.", a: "Бұлтты есептеу жүйесін құрайтын аппараттық, виртуалды, бағдарламалық, желілік және сақтау компоненттерінің өзара байланысу және жұмыс істеу құрылымы.", kw: ["құрылым", "компонент", "виртуалды", "желі", "сақтау"] },
+    { id: 38, cat: "architecture", q: "Бұлтты шешімдердің негізгі компоненттерін түсіндіріңіз.", a: "Frontend (клиенттік платформа), Backend (серверлік платформа), Cloud-based Delivery (IaaS/PaaS/SaaS модельдері) және Network (интернет/интранет).", kw: ["Frontend", "Backend", "Delivery", "Network"] },
+    { id: 39, cat: "providers", q: "Танымал бұлтты платформаларды топтастырыңыз және әрқайсысына мысал келтіріңіз.", a: "Жаһандық гиперскейлерлер: AWS, Azure, GCP. Аймақтық/мамандандырылған: Alibaba Cloud, Yandex Cloud, DigitalOcean, Oracle Cloud. SaaS: Salesforce, Microsoft 365, Google Workspace.", kw: ["AWS", "Azure", "GCP", "DigitalOcean", "Salesforce"] },
+    { id: 40, cat: "providers", q: "Әрбір бұлтты қызмет көрсету моделіне нақты өмірден мысал келтіріңіз және қолданылу ерекшеліктерін тұжырымдаңыз.", a: "IaaS (AWS EC2) — жеке баптаулы веб-портал (толық бақылау). PaaS (Heroku) — кодты тікелей жүктеу (жылдам әзірлеу). SaaS (Gmail, Zoom) — бірден қолдануға дайын сервис.", kw: ["EC2", "Heroku", "Gmail", "Zoom", "IaaS", "PaaS", "SaaS"] },
+    { id: 41, cat: "architecture", q: "Бұлтты архитектура ұғымын өз сөзіңізбен түсіндіріңіз және оның негізгі компоненттерін атаңыз.", a: "Пайдаланушы экранынан алыстағы дата-орталық серверлеріне дейінгі өзара байланыс сызбасы. Негізгі компоненттері: Frontend, Backend, Storage, Network, Security.", kw: ["Frontend", "Backend", "Storage", "Network", "Security"] },
+    { id: 42, cat: "architecture", q: "Бұлтты архитектураның клиенттік және серверлік бөліктерін салыстырыңыз, олардың қызметіндегі айырмашылықтарды көрсетіңіз.", a: "Frontend — пайдаланушы көретін интерфейс (браузер/қосымша), сұраныс жібереді. Backend — көрінбейтін логика (сервер/ДҚ), есептеу жүргізіп, деректерді сақтайды.", kw: ["Frontend", "Backend", "интерфейс", "логика", "есептеу"] },
+    { id: 43, cat: "automation", q: "Бұлтты платформаға көшу үдерісін өз сөзіңізбен түсіндіріңіз және оның негізгі кезеңдерін топтастырыңыз.", a: "Ескі серверлерден бұлтқа көшу кезеңдері: 1) Бағалау және жоспарлау (аудит, бюджет). 2) Дайындық (архитектура). 3) Көшіру (пилоттық/толық миграция). 4) Тестілеу және оңтайландыру.", kw: ["аудит", "жоспарлау", "архитектура", "миграция", "тестілеу"] },
+    { id: 44, cat: "containers", q: "Docker мен Kubernetes технологияларының ұқсастықтары мен айырмашылықтарын көрсетіңіз, олардың қолданылуына мысал келтіріңіз.", a: "Ұқсастығы: екеуі де контейнеризация экожүйесі. Айырмашылығы: Docker жеке контейнер құрады; Kubernetes мыңдаған контейнерді басқарады. Мысал: ноутбукте Docker, production кластерінде Kubernetes.", kw: ["Docker", "Kubernetes", "контейнер", "оркестратор", "кластер"] },
+    { id: 45, cat: "storage", q: "Бұлтты технологияларды пайдаланып, файлдарды интернет арқылы сақтау мәселесін шешіңіз (тәжірибелік тәсіл).", a: "Google Drive, OneDrive немесе AWS S3 арқылы файлдарды жүктеп, рұқсат деңгейлерін баптап, кез келген құрылғыдан қауіпсіз қол жеткізу және нұсқаларды бақылау.", kw: ["S3", "OneDrive", "Google Drive", "рұқсат", "қауіпсіз"] },
+    { id: 46, cat: "providers", q: "Танымал бұлтты платформалардың бірінде тіркелу қадамдарын қолданыңыз және тіркелу ретін көрсетіңіз.", a: "GCP мысалында: console.cloud.google.com -> Google аккаунтпен кіру -> Get started for free -> елді таңдау -> төлем профилі мен картаны енгізу -> Start my free trial (300$ несие).", kw: ["GCP", "console", "free trial", "300$", "карта"] },
+    { id: 47, cat: "security", q: "Бұлтты ортада жаңа пайдаланушы тіркелгісін құру жолдарын көрсетіңіз.", a: "IAM сервисі арқылы: IAM бөліміне өту -> Create User -> username және кіру түрін (консоль/API) таңдау -> рөлдер мен құқықтарды (Policies) тағайындау -> уақытша құпиясөз/кілт жасау.", kw: ["IAM", "Create User", "API", "Policies", "рөл"] },
+    { id: 48, cat: "providers", q: "Бұлтты қызмет көрсету моделіне сәйкес қажетті ресурстарды реттеңіз.", a: "IaaS: VM, VPC, IP, дискілер, Firewall. PaaS: Runtime (Python/Java), авто-масштабтау, ДҚ байланысы. SaaS: пайдаланушы аккаунттары, лицензия саны, құқықтар.", kw: ["IaaS", "PaaS", "SaaS", "VPC", "Runtime", "лицензия"] },
+    { id: 49, cat: "providers", q: "Microsoft Azure жүйесінде виртуалды машинаны құру және іске қосу әрекеттерін реттеңіз.", a: "Azure Portal -> Virtual Machines -> Create -> Resource Group, атау, аймақ -> ОЖ образы мен өлшем (vCPU/RAM) -> SSH/құпиясөз -> порттар (22, 80) -> Review + create.", kw: ["Azure Portal", "Resource Group", "vCPU", "SSH", "порт"] },
+    { id: 50, cat: "architecture", q: "Виртуалды машинаның ресурстарын басқару үшін қажетті параметрлерді қолданыңыз.", a: "vCPU (есептеу), RAM (жедел жады), Disk Size & Type (HDD/SSD, IOPS), Network Bandwidth (өткізу қабілеті), Auto-scaling және Power schedule (кесте бойынша өшіру).", kw: ["vCPU", "RAM", "SSD", "IOPS", "Bandwidth", "Auto-scaling"] },
+    { id: 51, cat: "architecture", q: "Виртуалды машиналардың негізгі қызметтері мен мүмкіндіктерін анықтаңыз.", a: "Қызметі: оқшауланған ОЖ ортасын құру. Мүмкіндіктері: Snapshots (снэпшот), жылдам клондау, ресурстарды өзгерту және Live Migration (тоқтаусыз көшіру).", kw: ["Snapshot", "клондау", "Live Migration", "оқшаулау"] },
+    { id: 52, cat: "providers", q: "AWS, Microsoft Azure және Google Cloud платформаларындағы бұлтты шешімдерді интеграциялау үдерісі туралы жазыңыз.", a: "REST API, Webhooks, хабарламалар брокерлері (AWS SQS, Azure Service Bus, Google Pub/Sub) және оркестрация құралдары (Step Functions, Logic Apps) арқылы біріктіру.", kw: ["REST API", "Webhooks", "SQS", "Service Bus", "Pub/Sub"] },
+    { id: 53, cat: "providers", q: "Amazon Web Services платформасының негізгі қызметтерін түсіндіріңіз.", a: "EC2 (виртуалды серверлер), S3 (объектілік қойма), RDS (басқарылатын SQL ДҚ), AWS Lambda (Serverless есептеу), VPC (жеке виртуалды желі).", kw: ["EC2", "S3", "RDS", "Lambda", "VPC"] },
+    { id: 54, cat: "providers", q: "Бұлтты провайдерлердің қызметтері мен міндеттерін анықтаңыз.", a: "Қызметтері: есептеу, қойма, желі, ДҚ және ЖИ жалға беру. Міндеттері: дата-орталықтың физикалық қауіпсіздігі, SLA 99.9%+, гипервизор мен базалық желі қорғау.", kw: ["дата-орталық", "SLA", "гипервизор", "физикалық", "жауапкершілік"] },
+    { id: 55, cat: "security", q: "Бұлтты технологиялардағы ақпараттық қауіпсіздік ұғымын анықтаңыз.", a: "Cloud Security — бұлтты деректерді, қосымшаларды және инфрақұрылымды кибершабуылдардан, деректердің таралып кетуінен және рұқсатсыз қолжетімділіктен қорғайтын шаралар жиынтығы.", kw: ["Cloud Security", "кибершабуыл", "рұқсатсыз", "дерек", "қорғау"] },
+    { id: 56, cat: "security", q: "Бұлтты технологиялардың болашағы мен киберқауіпсіздіктің даму бағыттарын түсіндіріңіз.", a: "Бұлт болашағы: AI-as-a-Service, Edge Computing, Multi-cloud, Serverless. Киберқауіпсіздік: Zero Trust архитектурасы, ЖИ-мен қауіп анықтау, кванттық шифрлау.", kw: ["Edge Computing", "Multi-cloud", "Serverless", "Zero Trust", "шифрлау"] },
+    { id: 57, cat: "architecture", q: "Бұлтты шешімдерді интеграциялау ұғымын өз сөзіңізбен түсіндіріңіз және оның қажеттілігін мысал арқылы көрсетіңіз.", a: "Бөлек бұлтты бағдарламаларды автоматты ақпарат алмасатын етіп байланыстыру. Мысал: интернет-дүкен (AWS) тапсырысын бұлтты 1С пен SMS сервисіне автоматты жіберу.", kw: ["интеграция", "автоматты", "1С", "SMS", "AWS"] },
+    { id: 58, cat: "providers", q: "Amazon Web Services ортасындағы әртүрлі бұлтты қызметтердің өзара байланысын түсіндіріңіз және интеграцияның артықшылықтарын тұжырымдаңыз.", a: "Мысал: сурет Amazon S3-ке жүктелгенде AWS Lambda іске қосылып, суретті өңдейді де, ақпаратты DynamoDB-ге жазады. Артықшылығы: адам араласуынсыз жылдам автоматтандырылған цикл.", kw: ["S3", "Lambda", "DynamoDB", "автоматты", "артықшылық"] },
+    { id: 59, cat: "providers", q: "Бұлтты провайдер ұғымын өз сөзіңізбен түсіндіріңіз және танымал провайдерлерді топтастырыңыз.", a: "CSP — дата-орталықтағы есептеу ресурстарын интернет арқылы жалға беретін компания. Топтар: гиперскейлерлер (AWS, Azure, GCP), орта бизнес (DigitalOcean, Vultr), корпоративтік (IBM, Oracle).", kw: ["CSP", "AWS", "Azure", "GCP", "DigitalOcean", "Oracle"] },
+    { id: 60, cat: "providers", q: "Бұлтты шешімді таңдау кезінде ескерілетін негізгі факторларды топтастырыңыз және әрқайсысына мысал келтіріңіз.", a: "Қауіпсіздік және заңнама (ҚР дербес деректер заңы), құны/бюджет, өнімділік пен аймақ (Latency), технологиялық үйлесімділік (.NET -> Azure).", kw: ["заңнама", "бюджет", "Latency", "үйлесімділік", "қауіпсіздік"] },
+    { id: 61, cat: "architecture", q: "Бұлтты инфрақұрылым құру кезеңдерін өз сөзіңізбен түсіндіріңіз және оның негізгі компоненттерін топтастырыңыз.", a: "Кезеңдері: 1) Жүктеме мен талаптарды жобалау. 2) Желі (VPC) құру. 3) VM/контейнер мен ДҚ орнату. 4) Firewall, IAM және мониторинг қосу. Компоненттері: Compute, Networking, Storage, Management.", kw: ["VPC", "Firewall", "IAM", "Compute", "Networking", "Storage"] },
+    { id: 62, cat: "security", q: "Бұлтты ортадағы ақпараттық қауіпсіздіктің негізгі қауіптерін топтастырыңыз және олардан қорғану тәсілдеріне мысал келтіріңіз.", a: "Data Breach -> шифрлау (AES-256, TLS). Account Hijacking -> MFA қосу. Misconfiguration -> аудит, Least Privilege. DDoS -> AWS Shield, Cloudflare.", kw: ["Data Breach", "AES-256", "MFA", "Misconfiguration", "Least Privilege", "DDoS"] },
+    { id: 63, cat: "security", q: "Бұлттық технологиялардағы жасанды интеллект мүмкіндіктерін өз сөзіңізбен түсіндіріңіз және олардың болашақтағы қолданылуына мысал келтіріңіз.", a: "Провайдерлер дайын ЖИ модельдерін API арқылы ұсынады (қымбат GPU қажет емес). Болашақта: медицинада рентген талдау, пилотсыз көліктерді басқару.", kw: ["ЖИ", "API", "GPU", "медицина", "пилотсыз"] },
+    { id: 64, cat: "security", q: "Бұлтты технологиялардың болашағы мен киберқауіпсіздіктің даму бағыттарын салыстырыңыз, олардың өзара байланысын түсіндіріп, қорытынды тұжырымдаңыз.", a: "Бұлтқа көбірек дерек көшкен сайын шабуылдар да өседі, сондықтан Security by Design принципі міндетті болады және киберқорғаныс ЖИ арқылы басқарылады.", kw: ["Security by Design", "шабуыл", "ЖИ", "киберқорғаныс"] },
+    { id: 65, cat: "automation", q: "Бірнеше бұлтты қызметті өзара байланыстыру арқылы интеграциялау мәселесін шешіңіз.", a: "API Gateway, Webhooks немесе No-code/Low-code интеграторлар (Zapier, Make, n8n) арқылы JSON деректерді триггер бойынша жіберіп, автоматты әрекет орындау.", kw: ["API Gateway", "Webhooks", "Zapier", "Make", "n8n", "JSON"] },
+    { id: 66, cat: "providers", q: "Amazon Web Services қызметтерін пайдаланып, деректерді сақтау және өңдеу үдерісін ұйымдастыру ретін көрсетіңіз.", a: "1) Шикі деректерді S3-ке жинау. 2) AWS Glue немесе Lambda арқылы ETL өңдеу. 3) Құрылымдық деректерді RDS немесе Redshift-ке сақтау. 4) QuickSight-та визуализациялау.", kw: ["S3", "Glue", "Lambda", "RDS", "Redshift", "QuickSight"] },
+    { id: 67, cat: "providers", q: "Бұлтты провайдерді таңдау кезінде қажетті қызметтер мен ресурстарды реттеңіз.", a: "1) Compute (VM, CPU/RAM). 2) Storage (SQL/NoSQL, файл көлемі). 3) Network (трафик, CDN, Load Balancer). 4) ML/AI және кезектер. 5) Техникалық қолдау және SLA 99.9%.", kw: ["Compute", "Storage", "CDN", "Load Balancer", "SLA"] },
+    { id: 68, cat: "providers", q: "Google Cloud Platform жүйесінде бұлтты жобаны құру және басқару тәсілдерін қолданыңыз.", a: "Құру: GCP Console -> Select a project -> New Project (немесе gcloud projects create). Басқару: Web Console, Cloud SDK (gcloud CLI), IAM және Billing бюджет лимиттері.", kw: ["GCP Console", "New Project", "gcloud", "IAM", "Billing"] },
+    { id: 69, cat: "architecture", q: "Бұлтты инфрақұрылымды құру үшін қажетті компоненттерді реттеңіз және олардың орналасу ретін көрсетіңіз.", a: "1) VPC және Subnets. 2) Security Groups, Firewalls, IAM. 3) ДҚ мен қоймалар (Private Subnet). 4) VM және Kubernetes кластерлері. 5) Сыртқы деңгейде Load Balancer және DNS.", kw: ["VPC", "Subnets", "Security Groups", "Private Subnet", "Load Balancer", "DNS"] },
+    { id: 70, cat: "automation", q: "Бұлтты инфрақұрылымның жұмысын басқару үшін қажетті ресурстарды қолданыңыз.", a: "Консоль/CLI/API, мониторинг (CloudWatch, Azure Monitor, Prometheus/Grafana), IaC (Terraform, CloudFormation) және конфигурация басқару (Ansible).", kw: ["CloudWatch", "Prometheus", "Grafana", "Terraform", "Ansible"] },
+    { id: 71, cat: "security", q: "Бұлтты ортада ақпаратты қорғау үшін қауіпсіздік шараларын қолданыңыз және деректерді қорғау жолдарын көрсетіңіз.", a: "1) Шифрлау (in-transit — SSL/TLS, at-rest — KMS). 2) IAM + MFA + RBAC. 3) Желілік оқшаулау (Private Subnet). 4) Басқа аймаққа автоматты Backup жасау.", kw: ["SSL/TLS", "KMS", "MFA", "RBAC", "Private Subnet", "Backup"] },
+    { id: 72, cat: "security", q: "Бұлттық технологиялардағы жасанды интеллект құралдарын қолданып, деректерді өңдеу мәселесін шешіңіз.", a: "Мәтін тану үшін AWS Textract / Google Vision AI, пікірлерді талдау үшін Azure AI Language / Natural Language API қолдану: файлды қоймаға жүктеп, ЖИ API арқылы өңделген нәтиже алу.", kw: ["Textract", "Vision AI", "Language", "API", "талдау"] },
+    { id: 73, cat: "security", q: "Бұлтты жүйедегі киберқауіпсіздікті қамтамасыз ету үшін қорғаныс шараларын реттеңіз және олардың орындалу ретін көрсетіңіз.", a: "1) Аудит және тәуекелді бағалау. 2) IAM, MFA, Least Privilege баптау. 3) VPC, Firewall, WAF, DDoS қорғау. 4) Деректерді шифрлау. 5) Үздіксіз мониторинг (CloudTrail) және Alerts.", kw: ["аудит", "MFA", "Least Privilege", "WAF", "DDoS", "CloudTrail"] }
+  ];
+
+  // 24 Key Cloud Computing terms
+  const GLOSSARY = [
+    { t: "IaaS", c: "models", d: "Infrastructure as a Service — инфрақұрылым сервис ретінде (виртуалды серверлер, диск, желі). Мысалы: AWS EC2, Azure VM." },
+    { t: "PaaS", c: "models", d: "Platform as a Service — қосымшаны әзірлеу және іске қосу платформасы; ОЖ-ні провайдер басқарады. Мысалы: Google App Engine." },
+    { t: "SaaS", c: "models", d: "Software as a Service — браузер арқылы бірден қолдануға дайын бағдарлама. Мысалы: Microsoft 365, Google Workspace." },
+    { t: "Serverless", c: "models", d: "Сервер басқармай, тек функция кодын орындау моделі (төлем тек іске қосылған уақытқа). Мысалы: AWS Lambda." },
+    { t: "Pay-as-you-go", c: "models", d: "Тұтынған ресурстарыңа (CPU, RAM, GB, трафик) қарай ғана төлеу баға моделі." },
+    { t: "SLA", c: "infra", d: "Service Level Agreement — провайдер кепілдік беретін қызметтің қолжетімділік деңгейі (мысалы, 99.9% uptime)." },
+    { t: "Виртуализация", c: "infra", d: "Бір физикалық серверді бағдарламалық түрде бірнеше тәуелсіз виртуалды машинаға бөлу технологиясы." },
+    { t: "Гипервизор", c: "infra", d: "Виртуалды машиналарды құрып, оларға физикалық ресурстарды бөліп беретін бағдарламалық қабат (VMware, KVM, Hyper-V)." },
+    { t: "Docker", c: "containers", d: "Қосымшаны барлық тәуелділіктерімен бірге жеңіл контейнерге орап, кез келген жерде іске қосатын платформа." },
+    { t: "Kubernetes", c: "containers", d: "Көптеген контейнерлерді орналастыруды, масштабтауды және қалпына келтіруді басқаратын оркестратор (K8s)." },
+    { t: "Pod", c: "containers", d: "Kubernetes ортасындағы бір немесе бірнеше контейнерді біріктіретін ең кіші басқару бірлігі." },
+    { t: "Auto-scaling", c: "infra", d: "Жүктеменің өсуіне немесе азаюына байланысты сервер/контейнер санын автоматты түрде реттеу." },
+    { t: "S3", c: "storage", d: "Amazon Simple Storage Service — шексіз көлемді, жоғары сенімді объектілік бұлтты қойма." },
+    { t: "EBS", c: "storage", d: "Elastic Block Store — виртуалды серверлерге (EC2) қосылатын жоғары жылдамдықты блоктық диск." },
+    { t: "EFS", c: "storage", d: "Elastic File System — бірнеше серверге бір уақытта қолжетімді бұлтты файлдық жүйе." },
+    { t: "VPC", c: "infra", d: "Virtual Private Cloud — бұлт ішіндегі толық оқшауланған жеке виртуалды желі." },
+    { t: "IAM", c: "security", d: "Identity and Access Management — пайдаланушылардың кіруін және рөлдік құқықтарын басқару жүйесі." },
+    { t: "MFA", c: "security", d: "Multi-Factor Authentication — құпиясөзге қоса SMS немесе қосымша арқылы растауды талап ететін қорғаныс." },
+    { t: "Zero Trust", c: "security", d: "«Ешкімге сенбе, әрқашан тексер» — желі ішінде де әр сұранысты тексеруге негізделген қауіпсіздік моделі." },
+    { t: "Оркестрация", c: "containers", d: "Көптеген автоматтандырылған тапсырмалар мен сервистерді біртұтас жүйе ретінде үйлестіріп басқару." },
+    { t: "Автоматтандыру", c: "infra", d: "Қайталанатын IT-тапсырмаларды адамның араласуынсыз скрипт немесе құралдар арқылы орындау." },
+    { t: "IaC", c: "infra", d: "Infrastructure as Code — инфрақұрылымды код ретінде сипаттап, автоматты құру (Terraform, CloudFormation)." },
+    { t: "Миграция 6R", c: "models", d: "Бұлтқа көшудің 6 стратегиясы: Rehost, Replatform, Refactor, Repurchase, Retire, Retain." },
+    { t: "Edge Computing", c: "infra", d: "Кешігуді (latency) азайту үшін деректерді орталық бұлтқа жібермей, құрылғыға жақын өңдеу технологиясы." }
+  ];
+
+  // 20 Multiple-choice quiz questions
+  const QUIZ_BANK = [
+    { q: "Қай бұлтты модельде бағдарламашылар тек код жазуға көңіл бөледі, ал ОЖ мен серверді провайдер басқарады?", opts: ["IaaS", "PaaS", "SaaS", "VPN"], ans: 1, exp: "PaaS (Platform as a Service) әзірлеу және іске қосу ортасын дайын күйде ұсынады." },
+    { q: "Amazon S3 қай сақтау түріне жатады?", opts: ["Блоктық", "Файлдық", "Объектілік", "Реляциялық"], ans: 2, exp: "S3 — метадеректері бар жалпақ кеңістіктегі объектілік қойма (Object Storage)." },
+    { q: "Kubernetes кластеріндегі ең кіші орналастыру бірлігі қалай аталады?", opts: ["Image", "Pod", "Volume", "Bucket"], ans: 1, exp: "Pod — бір немесе бірнеше контейнерді біріктіретін ең кіші бірлік." },
+    { q: "Бір физикалық серверді бірнеше виртуалды машинаға бөлетін бағдарламалық қабат:", opts: ["Компилятор", "Гипервизор", "Балансир", "Прокси"], ans: 1, exp: "Гипервизор аппараттық ресурстарды виртуалды машиналар арасында бөледі." },
+    { q: "Тек пайдаланылған ресурстарға ғана төлеу моделі қалай аталады?", opts: ["Fixed price", "Pay-as-you-go", "All-inclusive", "Freemium"], ans: 1, exp: "Pay-as-you-go — тұтынған CPU/RAM/GB/трафик көлеміне қарай төлеу." },
+    { q: "Бұлтты ортада пайдаланушылар мен рұқсат құқықтарын басқаратын сервис:", opts: ["DNS", "CDN", "IAM", "EBS"], ans: 2, exp: "IAM (Identity and Access Management) аутентификация мен авторизацияны басқарады." },
+    { q: "Қайсысы Serverless (серверсіз) есептеу сервисіне мысал болады?", opts: ["AWS EC2", "AWS Lambda", "Amazon EBS", "Google Compute Engine"], ans: 1, exp: "AWS Lambda кодты сервер басқармай-ақ оқиға бойынша іске қосады." },
+    { q: "Деректер базасын орнату үшін ең жылдам әрі тиімді сақтау түрі:", opts: ["Объектілік", "Архивтік", "Блоктық", "Кеңселік"], ans: 2, exp: "Блоктық сақтау (мысалы, AWS EBS) төмен кідіріспен және жоғары IOPS-пен жұмыс істейді." },
+    { q: "Dockerfile ішінен образ жинау командасы қандай?", opts: ["docker build", "docker push", "docker exec", "docker logs"], ans: 0, exp: "docker build -t my-app . командасы Dockerfile-дан образ (image) құрады." },
+    { q: "«Ешкімге сенбе, әрқашан тексер» қағидасы қай қауіпсіздік моделіне тән?", opts: ["Open Network", "Zero Trust", "Public Access", "NAT"], ans: 1, exp: "Zero Trust моделінде ішкі желіде де әр сұраныс расталуы тиіс." },
+    { q: "Microsoft 365 және Gmail қай модельге жатады?", opts: ["IaaS", "PaaS", "SaaS", "DaaS"], ans: 2, exp: "Бұлар браузер арқылы бірден қолданылатын дайын SaaS өнімдері." },
+    { q: "Infrastructure as Code (IaC) құралын таңдаңыз:", opts: ["Photoshop", "Terraform", "Excel", "Zoom"], ans: 1, exp: "Terraform инфрақұрылымды декларативті код ретінде сипаттап құруға арналған." },
+    { q: "Бұлт ішіндегі оқшауланған жеке виртуалды желі:", opts: ["VPC", "HTTP", "JSON", "SSH"], ans: 0, exp: "VPC (Virtual Private Cloud) жеке IP-диапазон мен желі ережелерін береді." },
+    { q: "Жүктеме өскенде серверлер санын автоматты түрде көбейтетін механизм:", opts: ["Backup", "Auto-scaling", "Snapshot", "Encryption"], ans: 1, exp: "Auto-scaling сұранысқа қарай ресурстарды автоматты масштабтайды." },
+    { q: "Көпфакторлы аутентификацияның қысқартылған атауы:", opts: ["MFA", "SLA", "API", "SQL"], ans: 0, exp: "MFA (Multi-Factor Authentication) аккаунтты бұзу қаупін күрт азайтады." },
+    { q: "Google Cloud Platform-ның Big Data аналитикалық сервисі:", opts: ["BigQuery", "EC2", "S3", "Azure AD"], ans: 0, exp: "BigQuery — үлкен деректерге жылдам SQL сұраныс жасау сервисі." },
+    { q: "Бұлтқа көшудің 6R стратегиясында қосымшаны өзгеріссіз көшіру қалай аталады?", opts: ["Refactor", "Rehost", "Retire", "Retain"], ans: 1, exp: "Rehost («Lift and Shift») — еш өзгеріссіз тікелей бұлтқа көшіру." },
+    { q: "Қолжетімділік деңгейіне (мысалы, 99.9%) провайдер кепілдік беретін келісім:", opts: ["SLA", "URL", "YAML", "RAM"], ans: 0, exp: "SLA (Service Level Agreement) қызмет сапасы мен uptime кепілдігі." },
+    { q: "Kubernetes-те бірнеше Pod репликасын басқарып, жаңартатын нысан:", opts: ["Deployment", "Dockerfile", "Bucket", "Subnet"], ans: 0, exp: "Deployment репликалар санын және тоқтаусыз жаңартуды (Rolling Update) басқарады." },
+    { q: "Деректерді құрылғыға жақын өңдеп, кешігуді азайтатын технология:", opts: ["Edge Computing", "Tape Backup", "Cold Storage", "VPN"], ans: 0, exp: "Edge Computing есептеулерді орталықтан пайдаланушыға жақындатады." }
+  ];
+
+  // Safe localStorage helpers
+  const LS_PROGRESS = "cloud_prep_progress_v3";
+  const LS_ANSWERS = "cloud_prep_answers_v3";
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  let progress = loadJSON(LS_PROGRESS, {});
+  let userAnswers = loadJSON(LS_ANSWERS, {});
+
+  // State
+  let fcList = QUESTIONS.slice();
+  let fcIndex = 0;
+  let skimCat = "all";
+  let skimHide = false;
+  let termCat = "all";
+  let termHide = false;
+  let quizLen = 10;
+  let quizPool = [];
+  let quizIdx = 0;
+  let quizScore = 0;
+  let quizStreak = 0;
+  let quizWrong = [];
+  let quizLocked = false;
+  let examNum = 1;
+  let examQuestions = [];
+  let examSeconds = 15 * 60;
+  let examInterval = null;
+  let examSubmitted = false;
+
+  // Helpers
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+  function updateGlobalProgress() {
+    const mastered = Object.values(progress).filter(v => v === "mastered").length;
+    const textEl = document.getElementById("global-progress-text");
+    const fillEl = document.getElementById("global-progress-fill");
+    if (textEl) textEl.textContent = "Меңгерілді: " + mastered + " / " + QUESTIONS.length;
+    if (fillEl) fillEl.style.width = Math.round((mastered / QUESTIONS.length) * 100) + "%";
+  }
+
+  function evaluateAnswer(text, item) {
+    const clean = (text || "").toLowerCase().trim();
+    const matched = [];
+    const missed = [];
+    (item.kw || []).forEach(k => {
+      const token = k.toLowerCase().slice(0, Math.max(2, Math.min(k.length, k.length <= 4 ? k.length : 5)));
+      if (clean && (clean.includes(k.toLowerCase()) || clean.includes(token))) {
+        matched.push(k);
+      } else {
+        missed.push(k);
+      }
+    });
+    const total = (item.kw || []).length || 1;
+    const pct = Math.round((matched.length / total) * 100);
+    return { pct, matched, missed };
+  }
+
+  function renderCheckHTML(res, refAnswer) {
+    const color = res.pct >= 70 ? "#10b981" : res.pct >= 40 ? "#f59e0b" : "#f43f5e";
+    const verdict = res.pct >= 70 ? "Өте жақсы жауап!" : res.pct >= 40 ? "Жақсы бастама, толықтырыңыз." : "Негізгі терминдерді қосыңыз.";
+    const hits = res.matched.map(k => `<span class="badge badge-hit">✓ ${escapeHtml(k)}</span>`).join("");
+    const misses = res.missed.map(k => `<span class="badge badge-miss">+ ${escapeHtml(k)}</span>`).join("");
+    return `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:${color}">${verdict}</strong>
+        <span class="badge badge-num">${res.pct}%</span>
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:${res.pct}%; background:${color};"></div></div>
+      ${hits ? `<div class="text-muted">Ашылған ұғымдар:</div><div class="kw-list">${hits}</div>` : ""}
+      ${misses ? `<div class="text-muted mt-1">Қосуға болатын терминдер:</div><div class="kw-list">${misses}</div>` : ""}
+      ${refAnswer ? `<div class="ref-box"><strong>Үлгі жауап:</strong> ${escapeHtml(refAnswer)}</div>` : ""}
+    `;
+  }
+
+  // Tabs
+  function switchTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === name);
+    });
+    document.querySelectorAll(".tab-view").forEach(v => {
+      v.classList.toggle("active", v.id === "view-" + name);
+    });
+    if (name === "skim") renderSkim();
+    if (name === "glossary") renderGlossary();
+    if (name === "all") renderAll();
+    if (name === "flashcards") renderFlashcard();
+  }
+
+  // 1. FLASHCARDS
+  function applyFcFilters() {
+    const cat = document.getElementById("fc-category").value;
+    const st = document.getElementById("fc-status-filter").value;
+    fcList = QUESTIONS.filter(item => {
+      const okCat = cat === "all" || item.cat === cat;
+      const cur = progress[item.id] || "unmarked";
+      const okSt = st === "all" || cur === st;
+      return okCat && okSt;
+    });
+    fcIndex = 0;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    const card = document.getElementById("fc-card");
+    const counter = document.getElementById("fc-counter");
+    const qEl = document.getElementById("fc-front-q");
+    const aEl = document.getElementById("fc-back-a");
+    const numF = document.getElementById("fc-front-num");
+    const numB = document.getElementById("fc-back-num");
+    const catF = document.getElementById("fc-front-cat");
+    const stF = document.getElementById("fc-front-status");
+    const ta = document.getElementById("fc-user-answer");
+    const hint = document.getElementById("fc-autosave-hint");
+    const resBox = document.getElementById("fc-check-result");
+
+    card.classList.remove("flipped");
+    resBox.classList.add("hidden");
+
+    if (!fcList.length) {
+      counter.textContent = "0 / 0";
+      qEl.textContent = "Бұл сүзгі бойынша сұрақ табылмады.";
+      aEl.textContent = "";
+      ta.value = "";
+      return;
+    }
+    const item = fcList[fcIndex];
+    counter.textContent = (fcIndex + 1) + " / " + fcList.length;
+    numF.textContent = "#" + item.id;
+    numB.textContent = "#" + item.id;
+    catF.textContent = CATEGORY_LABELS[item.cat] || item.cat;
+    qEl.textContent = item.q;
+    aEl.textContent = item.a;
+
+    const st = progress[item.id];
+    stF.innerHTML = st === "mastered"
+      ? `<span class="badge badge-mastered">✅ Меңгердім</span>`
+      : st === "review"
+      ? `<span class="badge badge-review">🔁 Қайталау</span>`
+      : "";
+
+    const saved = userAnswers[item.id] || "";
+    ta.value = saved;
+    hint.textContent = saved ? "Сақталған черновик жүктелді" : "Черновик сақталмаған";
+  }
+
+  // 2. SKIM VIEW
+  function renderSkim() {
+    const q = (document.getElementById("skim-search").value || "").toLowerCase().trim();
+    const list = QUESTIONS.filter(item => {
+      const okCat = skimCat === "all" || item.cat === skimCat;
+      const okQ = !q || String(item.id) === q || ("#" + item.id) === q ||
+        item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+    document.getElementById("skim-count").textContent = "Көрсетілгені: " + list.length + " сұрақ";
+    const el = document.getElementById("skim-list");
+    if (!list.length) {
+      el.innerHTML = `<div style="padding:28px; text-align:center;" class="text-muted">Сұрақ табылмады.</div>`;
+      return;
+    }
+    el.innerHTML = list.map(item => {
+      const st = progress[item.id];
+      const stBadge = st === "mastered" ? `<span class="badge badge-mastered">✓</span>` : st === "review" ? `<span class="badge badge-review">!</span>` : "";
+      return `
+        <div class="skim-row" data-skim-id="${item.id}">
+          <div class="skim-head">
+            <div>
+              <span class="badge badge-num">#${item.id}</span>
+              <span class="badge badge-cat">${escapeHtml(CATEGORY_LABELS[item.cat])}</span>
+              ${stBadge}
+              <span class="skim-q" style="margin-left:6px;">${escapeHtml(item.q)}</span>
+            </div>
+            <span class="text-muted" style="font-size:11px; white-space:nowrap;" id="skim-lbl-${item.id}">${skimHide ? "Көру" : "Жасыру"}</span>
+          </div>
+          <div class="skim-a ${skimHide ? "hidden" : ""}" id="skim-a-${item.id}">${escapeHtml(item.a)}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // 3. GLOSSARY
+  function renderGlossary() {
+    const q = (document.getElementById("term-search").value || "").toLowerCase().trim();
+    const list = GLOSSARY.filter(item => {
+      const okCat = termCat === "all" || item.c === termCat;
+      const okQ = !q || item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+    const grid = document.getElementById("term-grid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="panel text-muted">Термин табылмады.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map((item, i) => `
+      <div class="term-card" data-term-idx="${i}">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="term-title">${escapeHtml(item.t)}</span>
+          <span class="badge badge-cat">${escapeHtml(item.c)}</span>
+        </div>
+        <div class="term-def ${termHide ? "blurred" : ""}">${escapeHtml(item.d)}</div>
+      </div>
+    `).join("");
+  }
+
+  // 4. QUIZ
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz(customPool) {
+    quizPool = customPool ? customPool.slice() : shuffle(QUIZ_BANK).slice(0, quizLen);
+    quizIdx = 0;
+    quizScore = 0;
+    quizStreak = 0;
+    quizWrong = [];
+    document.getElementById("quiz-body").classList.remove("hidden");
+    document.getElementById("quiz-summary").classList.add("hidden");
+    renderQuizQ();
+  }
+
+  function renderQuizQ() {
+    quizLocked = false;
+    const item = quizPool[quizIdx];
+    document.getElementById("quiz-counter").textContent = (quizIdx + 1) + " / " + quizPool.length;
+    document.getElementById("quiz-streak").textContent = "🔥 Серия: " + quizStreak;
+    document.getElementById("quiz-question").textContent = item.q;
+    document.getElementById("quiz-explanation").classList.add("hidden");
+    document.getElementById("quiz-next-btn").classList.add("hidden");
+    document.getElementById("quiz-options").innerHTML = item.opts.map((opt, idx) =>
+      `<button class="quiz-opt" data-opt="${idx}">${escapeHtml(opt)}</button>`
+    ).join("");
+  }
+
+  function finishQuiz() {
+    document.getElementById("quiz-body").classList.add("hidden");
+    document.getElementById("quiz-summary").classList.remove("hidden");
+    const pct = Math.round((quizScore / quizPool.length) * 100);
+    document.getElementById("quiz-score-text").textContent =
+      `Нәтиже: ${quizScore} / ${quizPool.length} (${pct}%).` +
+      (quizWrong.length ? ` Қате сұрақтар: ${quizWrong.length}.` : " Тамаша! Барлығы дұрыс.");
+    document.getElementById("quiz-retry-wrong-btn").classList.toggle("hidden", quizWrong.length === 0);
+  }
+
+  // 5. EXAM SIMULATOR
+  function startExamTimer() {
+    clearInterval(examInterval);
+    examSeconds = 15 * 60;
+    const el = document.getElementById("exam-timer");
+    const draw = () => {
+      const m = String(Math.floor(examSeconds / 60)).padStart(2, "0");
+      const s = String(examSeconds % 60).padStart(2, "0");
+      el.textContent = m + ":" + s;
+      el.classList.toggle("warn", examSeconds < 120);
+    };
+    draw();
+    examInterval = setInterval(() => {
+      if (examSubmitted) return;
+      if (examSeconds > 0) { examSeconds--; draw(); }
+      else { clearInterval(examInterval); submitExam(); }
+    }, 1000);
+  }
+
+  function newExamTicket() {
+    examSubmitted = false;
+    const cats = shuffle(Object.keys(CATEGORY_LABELS)).slice(0, 3);
+    examQuestions = cats.map(c => {
+      const pool = QUESTIONS.filter(q => q.cat === c);
+      return pool[Math.floor(Math.random() * pool.length)];
+    });
+    document.getElementById("exam-title").textContent = "Емтихан билеті №" + examNum;
+    examNum++;
+    document.getElementById("exam-result").classList.add("hidden");
+    document.getElementById("exam-submit-btn").disabled = false;
+    document.getElementById("exam-questions").innerHTML = examQuestions.map((q, i) => `
+      <div class="check-box">
+        <div style="margin-bottom:6px;">
+          <span class="badge badge-num">Сұрақ ${i + 1} (#${q.id})</span>
+          <span class="badge badge-cat">${escapeHtml(CATEGORY_LABELS[q.cat])}</span>
+        </div>
+        <div style="font-weight:700; margin-bottom:8px;">${escapeHtml(q.q)}</div>
+        <textarea id="exam-ans-${i}" placeholder="Жауабыңызды жазыңыз..."></textarea>
+        <div id="exam-fb-${i}" class="mt-1 hidden"></div>
+      </div>
+    `).join("");
+    startExamTimer();
+  }
+
+  function submitExam() {
+    if (examSubmitted) return;
+    examSubmitted = true;
+    clearInterval(examInterval);
+    document.getElementById("exam-submit-btn").disabled = true;
+    let sum = 0;
+    examQuestions.forEach((q, i) => {
+      const val = (document.getElementById("exam-ans-" + i)?.value || "");
+      const res = evaluateAnswer(val, q);
+      sum += res.pct;
+      const fb = document.getElementById("exam-fb-" + i);
+      fb.classList.remove("hidden");
+      fb.innerHTML = renderCheckHTML(res, q.a);
+    });
+    const avg = Math.round(sum / examQuestions.length);
+    const grade = avg >= 85 ? "5 (Өте жақсы)" : avg >= 65 ? "4 (Жақсы)" : avg >= 40 ? "3 (Қанағаттанарлық)" : "2 (Қайталау керек)";
+    const resEl = document.getElementById("exam-result");
+    resEl.classList.remove("hidden");
+    resEl.innerHTML = `<strong style="font-size:17px;">Қорытынды баға: ${grade}</strong><div class="text-muted mt-1">Орташа сәйкестік: ${avg}%</div>`;
+  }
+
+  // 6. ALL QUESTIONS
+  function renderAll() {
+    const q = (document.getElementById("all-search").value || "").toLowerCase().trim();
+    const f = document.getElementById("all-filter").value;
+    const list = QUESTIONS.filter(item => {
+      const okQ = !q || String(item.id) === q || ("#" + item.id) === q ||
+        item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+      const st = progress[item.id];
+      const okF = f === "all" ||
+        (f === "answered" && (userAnswers[item.id] || "").trim().length > 0) ||
+        (f === "mastered" && st === "mastered") ||
+        (f === "review" && st === "review");
+      return okQ && okF;
+    });
+    const container = document.getElementById("all-list");
+    if (!list.length) {
+      container.innerHTML = `<div class="panel mt-2 text-muted">Сұрақ табылмады.</div>`;
+      return;
+    }
+    container.innerHTML = list.map(item => {
+      const st = progress[item.id];
+      const stBadge = st === "mastered"
+        ? `<span class="badge badge-mastered">Меңгердім</span>`
+        : st === "review"
+        ? `<span class="badge badge-review">Қайталау</span>`
+        : "";
+      const saved = userAnswers[item.id] || "";
+      return `
+        <details class="q-item">
+          <summary class="q-summary">
+            <span>
+              <span class="badge badge-num">#${item.id}</span>
+              <span class="badge badge-cat">${escapeHtml(CATEGORY_LABELS[item.cat])}</span>
+              ${stBadge}
+              <span style="margin-left:6px;">${escapeHtml(item.q)}</span>
+            </span>
+          </summary>
+          <div class="q-body">
+            <div class="ref-box"><strong>Үлгі жауап:</strong> ${escapeHtml(item.a)}</div>
+            <textarea class="mt-2 all-ta" data-qid="${item.id}" placeholder="Өз жауабыңыз / конспектіңіз...">${escapeHtml(saved)}</textarea>
+            <div class="controls-row mt-1">
+              <button class="btn btn-primary btn-sm all-check-btn" data-qid="${item.id}">🔎 Тексеру</button>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-amber btn-sm all-status-btn" data-qid="${item.id}" data-st="review">🔁 Қайталау</button>
+                <button class="btn btn-green btn-sm all-status-btn" data-qid="${item.id}" data-st="mastered">✅ Меңгердім</button>
+              </div>
+            </div>
+            <div id="all-fb-${item.id}" class="check-box hidden"></div>
+          </div>
+        </details>
+      `;
+    }).join("");
+  }
+
+  function exportTxt() {
+    const lines = ["БҰЛТТЫҚ ТЕХНОЛОГИЯЛАР — СЕССИЯ КОНСПЕКТІСІ (73 СҰРАҚ)", "=================================================", ""];
+    QUESTIONS.forEach(item => {
+      lines.push(`#${item.id} [${CATEGORY_LABELS[item.cat]}] ${item.q}`);
+      if (userAnswers[item.id]) lines.push(`Менің жауабым: ${userAnswers[item.id]}`);
+      lines.push(`Үлгі жауап: ${item.a}`);
+      lines.push("");
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bulttyk_tehnologiyalar_konspekt.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Конспект .txt файлы жүктелді!");
+  }
+
+  // Initialization & Safe Event Delegation
+  document.addEventListener("DOMContentLoaded", function() {
+    // Tabs
+    document.getElementById("main-tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    // Flashcards events
+    document.getElementById("fc-card").addEventListener("click", e => {
+      if (e.target.closest("button")) return;
+      document.getElementById("fc-card").classList.toggle("flipped");
+    });
+    document.getElementById("fc-flip-btn").addEventListener("click", () => {
+      document.getElementById("fc-card").classList.toggle("flipped");
+    });
+    document.getElementById("fc-prev-btn").addEventListener("click", () => {
+      if (!fcList.length) return;
+      fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+      renderFlashcard();
+    });
+    document.getElementById("fc-next-btn").addEventListener("click", () => {
+      if (!fcList.length) return;
+      fcIndex = (fcIndex + 1) % fcList.length;
+      renderFlashcard();
+    });
+    document.getElementById("fc-shuffle-btn").addEventListener("click", () => {
+      fcList = shuffle(fcList);
+      fcIndex = 0;
+      renderFlashcard();
+      showToast("Карточкалар араластырылды");
+    });
+    document.getElementById("fc-category").addEventListener("change", applyFcFilters);
+    document.getElementById("fc-status-filter").addEventListener("change", applyFcFilters);
+    document.getElementById("fc-master-btn").addEventListener("click", () => {
+      if (!fcList.length) return;
+      const id = fcList[fcIndex].id;
+      progress[id] = "mastered";
+      saveJSON(LS_PROGRESS, progress);
+      updateGlobalProgress();
+      renderFlashcard();
+      showToast("#" + id + " — Меңгердім!");
+    });
+    document.getElementById("fc-review-btn").addEventListener("click", () => {
+      if (!fcList.length) return;
+      const id = fcList[fcIndex].id;
+      progress[id] = "review";
+      saveJSON(LS_PROGRESS, progress);
+      updateGlobalProgress();
+      renderFlashcard();
+      showToast("#" + id + " — Қайталауға қосылды");
+    });
+    document.getElementById("fc-user-answer").addEventListener("input", e => {
+      if (!fcList.length) return;
+      const id = fcList[fcIndex].id;
+      userAnswers[id] = e.target.value;
+      saveJSON(LS_ANSWERS, userAnswers);
+      document.getElementById("fc-autosave-hint").textContent = "Автосақталды ✓";
+    });
+    document.getElementById("fc-check-btn").addEventListener("click", () => {
+      if (!fcList.length) return;
+      const item = fcList[fcIndex];
+      const val = document.getElementById("fc-user-answer").value;
+      const res = evaluateAnswer(val, item);
+      const box = document.getElementById("fc-check-result");
+      box.classList.remove("hidden");
+      box.innerHTML = renderCheckHTML(res, item.a);
+    });
+
+    // Spacebar flip (when not typing)
+    document.addEventListener("keydown", e => {
+      if (e.code === "Space" && document.getElementById("view-flashcards").classList.contains("active")) {
+        const tag = (document.activeElement?.tagName || "").toLowerCase();
+        if (tag !== "input" && tag !== "textarea" && tag !== "select") {
+          e.preventDefault();
+          document.getElementById("fc-card").classList.toggle("flipped");
+        }
+      }
+    });
+
+    // Skim events
+    document.getElementById("skim-search").addEventListener("input", renderSkim);
+    document.getElementById("skim-toggle-all").addEventListener("click", () => {
+      skimHide = !skimHide;
+      document.getElementById("skim-toggle-all").textContent = skimHide ? "👀 Барлығын ашу" : "🙈 Жауаптарды жасыру";
+      renderSkim();
+    });
+    document.getElementById("skim-chips").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      skimCat = chip.dataset.scat;
+      document.querySelectorAll("#skim-chips .chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderSkim();
+    });
+    document.getElementById("skim-list").addEventListener("click", e => {
+      const row = e.target.closest(".skim-row");
+      if (!row) return;
+      const id = row.dataset.skimId;
+      const a = document.getElementById("skim-a-" + id);
+      const l = document.getElementById("skim-lbl-" + id);
+      if (a) {
+        const hidden = a.classList.toggle("hidden");
+        if (l) l.textContent = hidden ? "Көру" : "Жасыру";
+      }
+    });
+
+    // Glossary events
+    document.getElementById("term-search").addEventListener("input", renderGlossary);
+    document.getElementById("term-hide-btn").addEventListener("click", () => {
+      termHide = !termHide;
+      document.getElementById("term-hide-btn").textContent = termHide ? "👀 Анықтаманы көрсету" : "🙈 Анықтаманы жасыру";
+      renderGlossary();
+    });
+    document.getElementById("term-chips").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      termCat = chip.dataset.tcat;
+      document.querySelectorAll("#term-chips .chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderGlossary();
+    });
+    document.getElementById("term-grid").addEventListener("click", e => {
+      const card = e.target.closest(".term-card");
+      if (!card) return;
+      const def = card.querySelector(".term-def");
+      if (def) def.classList.toggle("blurred");
+    });
+
+    // Quiz events
+    document.querySelectorAll(".quiz-len-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        quizLen = Number(btn.dataset.len);
+        document.querySelectorAll(".quiz-len-btn").forEach(b => b.classList.toggle("btn-primary", b === btn));
+        startQuiz();
+      });
+    });
+    document.getElementById("quiz-options").addEventListener("click", e => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn || quizLocked) return;
+      quizLocked = true;
+      const chosen = Number(btn.dataset.opt);
+      const item = quizPool[quizIdx];
+      document.querySelectorAll(".quiz-opt").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+        else if (i === chosen) b.classList.add("wrong");
+      });
+      if (chosen === item.ans) {
+        quizScore++;
+        quizStreak++;
+      } else {
+        quizStreak = 0;
+        quizWrong.push(item);
+      }
+      document.getElementById("quiz-streak").textContent = "🔥 Серия: " + quizStreak;
+      const exp = document.getElementById("quiz-explanation");
+      exp.classList.remove("hidden");
+      exp.innerHTML = `<strong>${chosen === item.ans ? "Дұрыс!" : "Қате."}</strong> ${escapeHtml(item.exp)}`;
+      document.getElementById("quiz-next-btn").classList.remove("hidden");
+    });
+    document.getElementById("quiz-next-btn").addEventListener("click", () => {
+      if (quizIdx + 1 < quizPool.length) { quizIdx++; renderQuizQ(); }
+      else finishQuiz();
+    });
+    document.getElementById("quiz-restart-btn").addEventListener("click", () => startQuiz());
+    document.getElementById("quiz-new-btn").addEventListener("click", () => startQuiz());
+    document.getElementById("quiz-retry-wrong-btn").addEventListener("click", () => startQuiz(quizWrong));
+
+    // Exam events
+    document.getElementById("exam-new-btn").addEventListener("click", newExamTicket);
+    document.getElementById("exam-submit-btn").addEventListener("click", submitExam);
+
+    // All questions events
+    document.getElementById("all-search").addEventListener("input", renderAll);
+    document.getElementById("all-filter").addEventListener("change", renderAll);
+    document.getElementById("export-txt-btn").addEventListener("click", exportTxt);
+    document.getElementById("all-list").addEventListener("input", e => {
+      if (e.target.classList.contains("all-ta")) {
+        const id = e.target.dataset.qid;
+        userAnswers[id] = e.target.value;
+        saveJSON(LS_ANSWERS, userAnswers);
+      }
+    });
+    document.getElementById("all-list").addEventListener("click", e => {
+      const checkBtn = e.target.closest(".all-check-btn");
+      if (checkBtn) {
+        const id = Number(checkBtn.dataset.qid);
+        const item = QUESTIONS.find(q => q.id === id);
+        if (!item) return;
+        const res = evaluateAnswer(userAnswers[id] || "", item);
+        const fb = document.getElementById("all-fb-" + id);
+        fb.classList.remove("hidden");
+        fb.innerHTML = renderCheckHTML(res, "");
+        return;
+      }
+      const stBtn = e.target.closest(".all-status-btn");
+      if (stBtn) {
+        const id = Number(stBtn.dataset.qid);
+        progress[id] = stBtn.dataset.st;
+        saveJSON(LS_PROGRESS, progress);
+        updateGlobalProgress();
+        showToast("#" + id + (stBtn.dataset.st === "mastered" ? " — Меңгердім!" : " — Қайталауға қосылды"));
+      }
+    });
+
+    // Initial render
+    updateGlobalProgress();
+    renderFlashcard();
+    renderSkim();
+    renderGlossary();
+    startQuiz();
+    newExamTicket();
+    renderAll();
+  });
+})();
+</script>
+</body>
+</html>
